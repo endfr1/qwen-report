@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qwen Report</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body><header><nav><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#6847f5"/><path d="M9 24V14M15 24V8M21 24V12M27 28V18" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg> Qwen Report</strong>
-<button id="home" class="active">Overview</button><button id="hist">Run history</button><button id="connect" title="Refresh installed models">Connecting…</button></nav></header>
-<main><div id="top"><div><small>LOCAL MODEL LAB</small><h1>Benchmark overview</h1></div><div class="actions"><button id="export">↓ &nbsp;Export JSON</button><button class="primary" id="new">＋ &nbsp;New benchmark</button></div></div>
-<div id="notice" role="status"></div><section id="view"></section>
-<footer>Qwen Report &nbsp; / &nbsp; Local storage only <span>Ollama · JSON checks v1</span></footer></main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qwen Report</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/v2.js"></script></head>
+<body><header><nav><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#6847f5"/><path d="M9 24V14M15 24V8M21 24V12M27 28V18" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg> Qwen Report <small>2.0</small></strong>
+<button id="home" class="active">Overview</button><button id="hist">Run history</button><button id="connect" title="Refresh installed models">Connecting…</button><button id="theme" aria-label="Switch theme">☾ Dark</button></nav></header>
+<main><div id="top"><div><small>LOCAL MODEL LAB</small><h1>Benchmark overview</h1></div><div class="actions"><button id="share">Share report</button><button id="export">↓ &nbsp;Export JSON</button><button class="primary" id="new">＋ &nbsp;New benchmark</button></div></div>
+<div id="hardware" aria-label="Live system usage"></div><div id="notice" role="status"></div><section id="view"></section>
+<footer>Qwen Report &nbsp; / &nbsp; Local storage only <span>Ollama + LM Studio · v2.0</span></footer></main>
 <dialog id="modal"><button class="close" aria-label="Close">×</button><div id="body"></div></dialog>
 </body></html>

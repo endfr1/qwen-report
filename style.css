@@ -21,3 +21,14 @@ dialog{width:min(520px,94%);color:inherit;padding:30px;overflow-wrap:anywhere}di
 label{display:block;padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0}label:has(input:checked){background:#f4f2ff;border-color:#9581ff}.pair>*{flex:1}dialog select{display:block;width:100%;margin-top:5px}dialog .primary{width:100%;margin-top:18px}pre{white-space:pre-wrap;padding:13px;background:#f4f6fb;border-radius:10px;overflow-wrap:anywhere}
 @media(max-width:850px){.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{gap:13px}strong{margin:0}article{padding:16px}.chart{min-width:525px}}
 @media(max-width:610px){nav{height:auto;flex-wrap:wrap;padding:12px 0 0}nav button{padding:8px 1px}#connect{order:-1}strong{order:-2;font-size:17px;width:47%}nav #home{margin-left:10%}nav #hist{margin-left:10%}h1{font-size:26px}.metric{padding:12px}.metric b{font-size:24px}.metric>div{font-size:12px;flex-wrap:wrap}.stats{gap:8px}.actions{flex-wrap:wrap}button{font-size:13px;padding:10px}.pair{flex-wrap:wrap}dialog{padding:18px}}
+#hardware{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:28px;padding:17px 22px;margin:16px 0;background:white;border:1px solid var(--line);border-radius:14px;font-size:12px}
+#hardware small{color:#079580}.compare{margin:18px 0}.compare tbody tr:hover{cursor:auto}
+#theme{height:auto;border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+.dark{color-scheme:dark}.dark body{--line:#30374d;--muted:#acb4ca;--violet:#a598ff;background:#0e1220;color:#edf0ff}
+.dark :is(header,article,dialog,button,select,.ring div,#hardware){background:#191f32;color:#edf0ff;border-color:#343c55}
+.dark :is(#notice:not(:empty),pre,th,tbody tr:hover,button:hover,label:has(input:checked),.bar){background:#282f49}
+.dark .primary{background:#674be8}.dark .ring b{color:white}.dark .chart text{fill:#c3cae4}.dark .chart path{stroke:#3b425b}.dark .active{color:#b6abff;border-bottom-color:#9484ff}
+.dark #connect.ok,.dark .pass{background:#103e3b;color:#64e4c4}.dark #hardware small{color:#60e4cf}.dark .fail{background:#4e253c;color:#ffb2bd}
+@media(max-width:900px){#hardware{grid-template-columns:1fr 1fr;gap:12px}#hardware small{grid-column:1/-1}nav{flex-wrap:wrap;height:auto;padding:10px 0}nav button{padding:10px 0}}
+@media(max-width:610px){strong{width:auto}nav #home,nav #hist{margin:0}nav{justify-content:space-between}#connect{margin:0}.actions{gap:6px}}
+

@@ -52,3 +52,28 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(len(run["rows"]), 1)
             self.assertEqual(run["status"], "Failed")
             self.assertFalse(app.lock.locked())
+
+class VersionTwoTests(unittest.TestCase):
+    def test_suites(self):
+        self.assertEqual(set(app.SUITES), {"General","Math","Programming"})
+        self.assertTrue(all(len(tasks)==6 for tasks in app.SUITES.values()))
+        self.assertEqual(len(set(sum(app.SUITES.values(), []))), 18)
+
+    def test_lm_studio(self):
+        data = {"choices":[{"message":{"content":"15"}, "finish_reason":"stop"}],
+                "usage":{"completion_tokens":2}, "stats":{"tokens_per_second":12.3}}
+        with patch.object(app, "studio", return_value=data) as call:
+            row = app.measure(app.LM+"test", "Equation", 4096, 128, 1)
+            self.assertTrue(row["passed"])
+            self.assertEqual(row["tokens_per_second"], 12.3)
+            self.assertEqual(call.call_args.args[1]["model"],"test")
+
+    def test_missing_ollama(self):
+        with patch.object(app,"ollama",side_effect=ConnectionError()), patch.object(
+                app,"studio",return_value={"data":[{"id":"chat","type":"llm"},{"id":"emb","type":"embeddings"}]}):
+            self.assertEqual(app.models(),[app.LM+"chat"])
+
+    def test_no_gpu(self):
+        with patch.object(app.monitor.subprocess,"check_output",side_effect=FileNotFoundError()):
+            self.assertIsNone(app.monitor.sample()["gpu"])
+
