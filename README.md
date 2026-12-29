@@ -1,4 +1,4 @@
-# Qwen Report 2.0
+# Qwen Report 2.1
 
 Compare local models in Ollama and LM Studio on 18 tasks across three suites. Inspect the exact response behind every pass or failure, then compare generation speed and end-to-end latency. Runs stay in a local SQLite database.
 
@@ -14,7 +14,7 @@ python app.py
 
 On Windows you can also double-click **Start.cmd**. Open http://127.0.0.1:8765 if the browser does not open automatically. Use `python app.py --no-browser --port 8766` for an alternate port. Run one server per database.
 
-1. Select **New benchmark**, choose up to four installed models, then set repetitions, context size and output limit.
+1. On the first run, click **General**, **Math** or **Programming** to start with that suite. You can also select **New benchmark**, choose up to four installed models, then set repetitions, context size and output limit.
 2. Start the benchmark. Each repeat runs six tasks. General covers structured output, logic and extraction. Math covers arithmetic, fractions, counting and equations. Programming covers Python and SQL reasoning without executing generated code. Stop after any task to keep a partial session.
 3. Hover over a bar for its median throughput. Filter the results table by model and use **Inspect** to compare a response with the reference answer.
 4. Reopen a session from **Run history** or export a JSON snapshot including prompts and responses. The dashboard shows the latest 100 sessions. Select **Share report** for a standalone summary with charts, model names, settings and sampled system peaks. It omits raw answers and prompts. Use the browser print dialog for PDF.
@@ -39,7 +39,7 @@ The runner requests seed 42, temperature 0 and disabled reasoning. Backend suppo
 ## Implementation
 
 - `app.py` serves a loopback-only dashboard, calls the local inference APIs, checks responses without executing generated code and saves progress after each task.
-- `app.js`, `style.css` and `index.html` provide the responsive interface and SVG charts. No third-party scripts or external assets.
+- `app.js`, `v2.js`, `style.css` and `index.html` provide the responsive interface and SVG charts. No third-party scripts or external assets.
 - `python -m unittest` runs the offline test suite. No models required.
 - `python report.py demo` runs the separate CLI for legacy [Qwen Draft](https://github.com/endfr1/qwen) JSON logs. Replace demo with the path to the results directory. This CLI groups logs by model, task, context and thinking mode. Its sample is synthetic.
 
