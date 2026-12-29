@@ -202,7 +202,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") != self.server.host:
             return self.send_error(403)
         files = {"/":("index.html","text/html"), "/app.js":("app.js","text/javascript"),
-                 "/v2.js":("v2.js","text/javascript"), "/style.css":("style.css","text/css")}
+                 "/v2.js":("v2.js","text/javascript"), "/style.css":("style.css","text/css"),
+                 "/icon.svg":("icon.svg","image/svg+xml"), "/preview.png":("preview.png","image/png")}
         if self.path in files:
             path, mime = files[self.path]
             return self.reply((ROOT/path).read_bytes(), mime)

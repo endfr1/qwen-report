@@ -169,3 +169,12 @@ pre{white-space:pre-wrap;padding:13px;background:var(--bg);border-radius:5px;ove
   .metric{padding:12px}
   .metric h2,.metric .sub{font-size:12px}
 }
+
+body{min-height:100vh;min-height:100svh}
+code,pre,kbd,td,.meta,.metrics,.label,.stats,small{font-variant-numeric:tabular-nums slashed-zero}
+button:not(.suite):not(.player){white-space:nowrap}
+blockquote{hanging-punctuation:first}
+nav button:focus-visible{outline-offset:-3px}
+#hardware span{font-weight:600}
+@media(prefers-reduced-motion:reduce){.suite:hover .choose span,button:active{transform:none}}
+@media(pointer:coarse){td button{min-height:44px}}

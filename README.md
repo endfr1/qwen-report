@@ -1,6 +1,8 @@
 # Qwen Report 2.1
 
-Compare local models in Ollama and LM Studio on 18 tasks across three suites. Inspect the exact response behind every pass or failure, then compare generation speed and end-to-end latency. Runs stay in a local SQLite database.
+Which local model handles your tasks best? Run 18 tests in Ollama or LM Studio. Check each answer against its expected result, then compare generation speed and total waiting time. Qwen Report stores run history locally in SQLite.
+
+![Preview of Qwen Report · Local benchmarks](preview.png)
 
 ## Quick start
 
